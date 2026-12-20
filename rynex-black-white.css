@@ -1,24 +1,15 @@
-/*
-  RYNEX — Black & White
-  Custom CSS override for the Pennek DualShock 4 "blue" overlay.
-
-  Add this CSS after the original blue overlay stylesheet.
-  If your viewer uses a different controller class than .controller.ds4,
-  send me the original blue CSS and I can adapt the selectors precisely.
-*/
-
-/* Convert the blue artwork to a dark monochrome finish. */
+* Monochrome treatment of the existing blue controller artwork. */
 .controller.ds4 {
     filter: grayscale(1) brightness(0.58) contrast(1.18);
     position: relative;
 }
 
-/* Keep the RYNEX wordmark crisp and white above the controller. */
+/* RYNEX wordmark — moved lower on the controller. */
 .controller.ds4::after {
     content: "RYNEX";
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: 65%;
     transform: translate(-50%, -50%);
     z-index: 9999;
 
@@ -34,7 +25,7 @@
     white-space: nowrap;
 }
 
-/* Monochrome button accents. */
+/* Keep button details monochrome while preserving their interactive states. */
 .controller.ds4 .button,
 .controller.ds4 .bumper,
 .controller.ds4 .trigger {
